@@ -12,6 +12,12 @@ management:
   endpoint:
     health:
       show-details: never
+  # Botkeep probes /actuator/health. The DB health indicator would run a
+  # validation query on every probe, keeping Neon from scaling to zero.
+  # Real auth requests still exercise the connection pool.
+  health:
+    db:
+      enabled: false
 
 spring:
   main:
