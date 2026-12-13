@@ -32,8 +32,18 @@ spring:
     username: ${DB_USER}
     password: ${DB_PASSWORD}
     driver-class-name: org.postgresql.Driver
+    hikari:
+      # Neon suspends after 5 minutes without queries. Release idle
+      # connections first so the pool does not hold dead sockets.
+      minimum-idle: 0
+      idle-timeout: 30000
+      max-lifetime: 1800000
+      keepalive-time: 0
+      connection-timeout: 15000
+      validation-timeout: 5000
 
   jpa:
+    open-in-view: false
     hibernate:
       ddl-auto: update
     show-sql: ${JPA_SHOW_SQL:false}
