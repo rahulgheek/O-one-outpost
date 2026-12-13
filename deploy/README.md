@@ -406,6 +406,8 @@ support, or a chat message. Rotate any credential that has been exposed.
 | WebSocket fails | Wrong `ARENA_WS_URL` or Botkeep proxy issue | Use `wss://arena.yourdomain.com` in the gateway; use `wss://api.yourdomain.com` in the frontend |
 | Redis connection fails | TLS mismatch | Upstash: `REDIS_SSL=true`; plain Redis: `false` |
 | Mongo/Postgres timeout | Provider IP allowlist | Allow Botkeep egress / `0.0.0.0/0`, or add the VPS IP |
+| `Could not resolve placeholder 'ARENA_MONGO_URI'` (or `ASSESSMENT_MONGO_URI`) | The key is absent from the process environment; a quoted value would resolve and fail later instead | Add the key to that workload's Environment panel, or create `/home/container/.env` with the full `.env.example` contents. A gitignored local `.env` does not travel with a source upload |
+| `The connection string is invalid` or a URL parse error at startup | The panel passed surrounding quotes as part of the value | Remove the quotes in the panel/`.env`; recent `arena-service` builds also strip one matching pair via `UnquotedEnvironmentPostProcessor` |
 | Sandbox `No containers available` | Docker backend selected, but Docker connection, image pull, or host memory failed | Check `/api/sandbox/status`; for the default OnlineCompiler backend the pool stays inactive on purpose |
 | Startup fails with `ONLINECOMPILER_API_KEY is required` | OnlineCompiler backend active without a key | Paste the key into the Pterodactyl Startup panel / `.env`; `JUDGE_API_ONLY_MODE=true` disables execution |
 | Sandbox returns `IE` with `OnlineCompiler rejected the API key` | Wrong/revoked key | Regenerate the key and restart |

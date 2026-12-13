@@ -31,5 +31,11 @@ as `app.jar` (the ZIP from `deploy/scripts/package-botkeep.ps1` contains it).
 - If you upload the JAR under a different name, change `-jar app.jar` to match.
 - Do not use `target/*.jar` unless Botkeep built the project from source and the
   Maven target directory exists. The recommended flow is the prebuilt `app.jar`.
+- The prebuilt ZIP contains `env.example`, not `.env`. If you run from source
+  (`mvn spring-boot:run`), a local `.env` is gitignored and will not be uploaded:
+  paste every key into the Environment panel or create `/home/container/.env`.
+- Do not wrap values in quotes. Some eggs pass the quotes through, which breaks
+  numeric/boolean binding and Mongo/JDBC URLs. `arena-service` strips one
+  matching pair at startup; keep the stored values unquoted anyway.
 - Keep log levels at `INFO` in production (`LOG_LEVEL_*` variables). DEBUG log
   volume can exhaust the workload's memory and log quota.
